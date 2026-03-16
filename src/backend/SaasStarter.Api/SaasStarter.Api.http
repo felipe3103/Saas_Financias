@@ -1,0 +1,23 @@
+@Financia.Api_HostAddress = http://localhost:5050
+@token = YOUR_JWT_TOKEN_HERE
+
+GET {{Financia.Api_HostAddress}}/health
+Accept: application/json
+
+###
+
+POST {{Financia.Api_HostAddress}}/api/auth/register
+Content-Type: application/json
+
+{
+  "fullName": "Felipe Andrade",
+  "email": "felipe@example.com",
+  "password": "ChangeMe123!",
+  "workspaceName": "Studio Atlas"
+}
+
+###
+
+GET {{Financia.Api_HostAddress}}/api/auth/me
+Authorization: Bearer {{token}}
+Accept: application/json

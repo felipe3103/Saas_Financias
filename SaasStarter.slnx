@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/backend/">
+    <Project Path="src/backend/SaasStarter.Api/SaasStarter.Api.csproj" />
+    <Project Path="src/backend/SaasStarter.Application/SaasStarter.Application.csproj" />
+    <Project Path="src/backend/SaasStarter.Domain/SaasStarter.Domain.csproj" />
+    <Project Path="src/backend/SaasStarter.Infrastructure/SaasStarter.Infrastructure.csproj" />
+  </Folder>
+</Solution>

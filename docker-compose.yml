@@ -1,0 +1,52 @@
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: financia-db
+    environment:
+      POSTGRES_DB: financia
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  api:
+    build:
+      context: .
+      dockerfile: src/backend/SaasStarter.Api/Dockerfile
+    container_name: financia-api
+    depends_on:
+      - db
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      Persistence__Provider: Postgres
+      ConnectionStrings__DefaultConnection: Host=db;Port=5432;Database=financia;Username=postgres;Password=postgres
+      Jwt__Issuer: Financia.Api
+      Jwt__Audience: Financia.Frontend
+      Jwt__SecretKey: CHANGE_THIS_SECRET_BEFORE_PRODUCTION_DEPLOYMENT_12345
+      Cors__AllowedOrigins__0: http://localhost:4173
+      Cors__AllowedOrigins__1: http://localhost:5173
+      Seed__Enabled: "true"
+      Seed__AdminFullName: Financia Demo
+      Seed__AdminEmail: admin@financia.local
+      Seed__AdminPassword: ChangeMe123!
+      Seed__WorkspaceName: Financia Demo
+    ports:
+      - "5050:8080"
+
+  frontend:
+    build:
+      context: .
+      dockerfile: src/frontend/Dockerfile
+      args:
+        VITE_API_URL: http://localhost:5050
+    container_name: financia-frontend
+    depends_on:
+      - api
+    ports:
+      - "4173:80"
+
+volumes:
+  postgres_data:
